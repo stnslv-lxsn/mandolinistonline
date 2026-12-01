@@ -1,4 +1,4 @@
-import { OPERATOR } from '@/content/legal';
+import { OPERATOR, operatorLine } from '@/content/legal';
 import { personName } from '@/lib/site';
 import { formatTypography } from '@/lib/typography';
 
@@ -26,11 +26,11 @@ export default function Footer() {
         <span className="whitespace-nowrap sm:ml-auto">Сайт — Stoik</span>
       </div>
 
-      {/* Реквизиты исполнителя (закон о защите прав потребителей, ст. 9) появляются,
-          когда заполнен OPERATOR в src/content/legal.ts. Оговорка об оферте — на случай,
+      {/* Реквизиты исполнителя появляются, только если в OPERATOR (src/content/legal.ts)
+          заполнен requisites: сейчас решено их не публиковать. Оговорка об оферте — на случай,
           если описание форматов работы примут за публичную оферту (ст. 437 ГК РФ) */}
       <p className="px-6 md:px-12 pb-2.5 text-white/50">
-        {OPERATOR.ready && <>{formatTypography(`${OPERATOR.name}, ${OPERATOR.requisites}.`)} </>}
+        {OPERATOR.ready && OPERATOR.requisites && <>{formatTypography(`${operatorLine}.`)} </>}
         {formatTypography('Информация на сайте не является публичной офертой.')}
       </p>
     </footer>
