@@ -1,16 +1,18 @@
 import Link from 'next/link';
 import Layout from '@/components/Layout';
-import { LEGAL_UPDATED, OPERATOR, type LegalSection } from '@/content/legal';
+import { OPERATOR, type LegalSection } from '@/content/legal';
 import { formatTypography } from '@/lib/typography';
 
 interface LegalPageProps {
   title: string;
   sections: LegalSection[];
+  /** Дата редакции: «1 декабря 2026 г.» */
+  updated: string;
 }
 
 // Общая вёрстка юридических страниц: узкая колонка текста, крупный заголовок,
 // дата редакции. Пока реквизиты не заполнены — плашка-предупреждение сверху
-export default function LegalPage({ title, sections }: LegalPageProps) {
+export default function LegalPage({ title, sections, updated }: LegalPageProps) {
   return (
     <Layout anchorPrefix="/">
       <article className="px-6 md:px-12 pt-32 pb-24 md:pt-40 md:pb-32 max-w-3xl mx-auto">
@@ -23,7 +25,7 @@ export default function LegalPage({ title, sections }: LegalPageProps) {
           {formatTypography(title)}
         </h1>
         <p className="text-sm text-muted mb-12">
-          {formatTypography(`Редакция от ${LEGAL_UPDATED}`)}
+          {formatTypography(`Редакция от ${updated}`)}
         </p>
 
         {sections.map((section) => (

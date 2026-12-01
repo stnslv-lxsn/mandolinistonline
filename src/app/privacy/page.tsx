@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import LegalPage from '@/components/LegalPage';
-import { OPERATOR, privacySections } from '@/content/legal';
+import { OPERATOR, PRIVACY_UPDATED, privacySections } from '@/content/legal';
 import { formatTypography } from '@/lib/typography';
 
 export const metadata: Metadata = {
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPage() {
-  return <LegalPage title="Политика в отношении обработки персональных данных" sections={privacySections} />;
+  return <LegalPage title="Политика в отношении обработки персональных данных" sections={privacySections} updated={PRIVACY_UPDATED} />;
 }
