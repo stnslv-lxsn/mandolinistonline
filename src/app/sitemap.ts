@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import type { MetadataRoute } from 'next';
+import { OPERATOR } from '@/content/legal';
 import { siteUrl } from '@/lib/site';
 
 // Обязательно при output: 'export' — иначе маршрут считается динамическим
@@ -18,6 +19,8 @@ const pages: { path: string; sources: string[]; changeFrequency: 'monthly'; prio
       'src/components/sections',
       'src/components/EditorialSection.tsx',
       'src/lib/site.ts',
+      'src/content/education.ts',
+      'public/credentials',
       'public/portrait.webp',
     ],
     changeFrequency: 'monthly',
@@ -29,6 +32,16 @@ const pages: { path: string; sources: string[]; changeFrequency: 'monthly'; prio
     changeFrequency: 'monthly',
     priority: 0.5,
   },
+  // Документы о персональных данных — только когда заполнены реквизиты: черновики
+  // закрыты от индексации (noindex), а страница с noindex в sitemap противоречит сама себе
+  ...(OPERATOR.ready
+    ? (['/privacy', '/cookies'] as const).map((path) => ({
+        path,
+        sources: [`src/app${path}`, 'src/content/legal.ts', 'src/components/LegalPage.tsx'],
+        changeFrequency: 'monthly' as const,
+        priority: 0.2,
+      }))
+    : []),
 ];
 
 const git = (...args: string[]) =>

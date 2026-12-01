@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant, Montserrat } from "next/font/google";
-import { personName, positioning, siteUrl } from "@/lib/site";
+import { personName, positioning, searchKeywords, searchRoles, siteUrl } from "@/lib/site";
 import { formatTypography } from "@/lib/typography";
 import "./globals.css";
 
@@ -16,17 +16,27 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
-const title = formatTypography(`${personName} | Бизнес-консультант`);
+// Заголовок — самое весомое для поиска место на странице: в нём имя и то, как Юлию
+// ищут («бизнес-психолог», «коуч»). Список слов — searchRoles в src/lib/site.ts
+const title = formatTypography(`${personName} — ${searchRoles.join(', ')}`);
 const siteName = formatTypography(personName);
+
+// «Бизнес-консультант, бизнес-психолог и коуч» — из того же списка
+const rolesSentence = searchRoles.length > 1
+  ? `${searchRoles.slice(0, -1).join(', ')} и ${searchRoles.at(-1)}`
+  : searchRoles.join('');
 
 // Описание уходит и в превью ссылок в мессенджерах и соцсетях, поэтому тоже через типограф.
 // Картинку превью Next берёт из opengraph-image.jpg рядом с этим файлом
-const description = formatTypography(positioning);
+const description = formatTypography(
+  `${rolesSentence.charAt(0).toUpperCase()}${rolesSentence.slice(1)}. ${positioning}`,
+);
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title,
   description,
+  keywords: searchKeywords,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",

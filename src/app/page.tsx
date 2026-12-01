@@ -6,7 +6,8 @@ import Work from '@/components/sections/Work';
 import Cases from '@/components/sections/Cases';
 import Research from '@/components/sections/Research';
 import Contact from '@/components/sections/Contact';
-import { contactEmail, personName, personRole, positioning, siteUrl, socials } from '@/lib/site';
+import { education } from '@/content/education';
+import { contactEmail, expertise, personName, personRole, positioning, siteUrl, socials } from '@/lib/site';
 
 // Разметка для поисковиков (JSON-LD): это сайт Юлии Радионовой, и кто она такая.
 // Имя распространённое, разметка помогает отличить её от однофамилиц.
@@ -35,6 +36,14 @@ const jsonLd = {
       image: `${siteUrl}/portrait.webp`,
       email: contactEmail,
       sameAs: socials.map((social) => social.href),
+      knowsAbout: expertise,
+      // Где училась: из того же списка, что блок «Образование»
+      ...(education.length > 0 && {
+        alumniOf: [...new Set(education.map((item) => item.institution))].map((name) => ({
+          '@type': 'EducationalOrganization',
+          name,
+        })),
+      }),
     },
   ],
 };
