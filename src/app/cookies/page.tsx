@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import LegalPage from '@/components/LegalPage';
-import { cookieSections, OPERATOR } from '@/content/legal';
+import { COOKIES_UPDATED, cookieSections, OPERATOR } from '@/content/legal';
 import { formatTypography } from '@/lib/typography';
 
 export const metadata: Metadata = {
@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function CookiesPage() {
-  return <LegalPage title="Политика использования cookie-файлов" sections={cookieSections} />;
+  return <LegalPage title="Политика использования cookie-файлов" sections={cookieSections} updated={COOKIES_UPDATED} />;
 }
