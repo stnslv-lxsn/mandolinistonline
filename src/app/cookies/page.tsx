@@ -11,5 +11,5 @@ export const metadata: Metadata = {
 };
 
 export default function CookiesPage() {
-  return <LegalPage title="Политика использования cookie-файлов" sections={cookieSections} updated={COOKIES_UPDATED} />;
+  return <LegalPage title="Политика использования файлов cookie" sections={cookieSections} updated={COOKIES_UPDATED} />;
 }

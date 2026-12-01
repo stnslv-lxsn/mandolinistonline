@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Layout from '@/components/Layout';
-import { OPERATOR, type LegalSection } from '@/content/legal';
+import { OPERATOR, type LegalCell, type LegalSection } from '@/content/legal';
 import { formatTypography } from '@/lib/typography';
 
 interface LegalPageProps {
@@ -8,6 +8,15 @@ interface LegalPageProps {
   sections: LegalSection[];
   /** Дата редакции: «1 декабря 2026 г.» */
   updated: string;
+}
+
+function Cell({ cell }: { cell: LegalCell }) {
+  if (typeof cell === 'string') return <>{formatTypography(cell)}</>;
+  return (
+    <a href={cell.href} target="_blank" rel="noopener noreferrer" className="link text-forest">
+      {cell.text}
+    </a>
+  );
 }
 
 // Общая вёрстка юридических страниц: узкая колонка текста, крупный заголовок,
@@ -39,6 +48,42 @@ export default function LegalPage({ title, sections, updated }: LegalPageProps) 
                 <ul className="flex flex-col gap-2 pl-5 list-disc marker:text-rule">
                   {section.list.map((item) => <li key={item}>{formatTypography(item)}</li>)}
                 </ul>
+              )}
+              {section.table && (
+                <>
+                  {/* Телефон: каждая строка таблицы — карточка с подписями, четыре колонки
+                      на 320 px не помещаются. С md — обычная таблица */}
+                  <div className="md:hidden flex flex-col">
+                    {section.table.rows.map((row, r) => (
+                      <dl key={r} className="border-t border-b border-rule py-3 grid grid-cols-[7.5rem_1fr] gap-x-4 gap-y-2 text-sm">
+                        {row.map((cell, c) => (
+                          <div key={c} className="contents">
+                            <dt className="text-ink">{section.table!.head[c]}</dt>
+                            <dd><Cell cell={cell} /></dd>
+                          </div>
+                        ))}
+                      </dl>
+                    ))}
+                  </div>
+                  <table className="hidden md:table w-full text-sm text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-rule">
+                        {section.table.head.map((h) => (
+                          <th key={h} scope="col" className="py-2 pr-4 font-semibold text-ink align-bottom">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.table.rows.map((row, r) => (
+                        <tr key={r} className="border-b border-rule">
+                          {row.map((cell, c) => (
+                            <td key={c} className="py-3 pr-4 align-top"><Cell cell={cell} /></td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </>
               )}
               {section.after?.map((p) => <p key={p}>{formatTypography(p)}</p>)}
             </div>
