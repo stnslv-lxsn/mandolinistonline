@@ -1,8 +1,31 @@
 import EditorialSection from '@/components/EditorialSection';
+import CredentialsGallery, { type FormattedCredential } from '@/components/CredentialsGallery';
 import { education } from '@/content/education';
 import { formatTypography } from '@/lib/typography';
 
 export default function About() {
+  const formattedCredentials: FormattedCredential[] = education.map((item) => {
+    const metaParts = [item.year, item.hours].filter(Boolean);
+    const subtitleParts = [item.institution, item.kind, item.note].filter(Boolean);
+    const key = `${item.year}-${item.scan ?? item.title}`;
+
+    return {
+      key,
+      year: item.year,
+      meta: formatTypography(metaParts.join(' · ')),
+      title: formatTypography(item.title),
+      institution: formatTypography(item.institution),
+      subtitle: formatTypography(subtitleParts.join('. ')),
+      featured: Boolean(item.featured),
+      scan: item.scan,
+      thumb: item.thumb,
+      width: item.width,
+      height: item.height,
+      alt: formatTypography(`${item.kind ?? 'Документ об образовании'}: ${item.title}, ${item.institution}, ${item.year}`),
+      openLabel: formatTypography(`Открыть документ: ${item.title}, ${item.institution}, ${item.year}`),
+    };
+  });
+
   return (
     <EditorialSection id="profile" number="01" title="Обо мне">
       {/* Журнальная цитата */}
@@ -20,41 +43,16 @@ export default function About() {
         </p>
       </div>
 
-      {/* Образование: список из src/content/education.ts. Пустой — блока нет.
-          Строки в духе «Проектов»: год слева, программа и заведение справа */}
-      {education.length > 0 && (
-        <div className="mt-12 md:mt-16 max-w-4xl">
-          <h3 className="reveal font-sans text-[11px] uppercase tracking-[0.18em] font-semibold text-muted mb-4">
-            Образование
-          </h3>
-          <ul>
-            {education.map((item) => (
-              <li key={`${item.year} ${item.title}`} className="reveal border-t border-rule py-4 md:py-5 flex flex-col md:flex-row gap-1 md:gap-8 min-w-0">
-                <span className="font-sans text-sm text-muted md:w-32 shrink-0 whitespace-nowrap md:pt-1">
-                  {item.year}
-                </span>
-                <div className="min-w-0">
-                  <p className="font-serif text-xl md:text-2xl leading-snug text-ink text-pretty">
-                    {formatTypography(item.title)}
-                  </p>
-                  <p className="mt-1 text-sm md:text-base text-muted font-light leading-relaxed">
-                    {formatTypography(item.kind ? `${item.institution}. ${item.kind}` : item.institution)}
-                  </p>
-                  {item.scan && (
-                    <a
-                      href={item.scan}
-                      target="_blank"
-                      rel="noopener"
-                      className="link mt-2 inline-block text-sm text-forest font-light whitespace-nowrap"
-                    >
-                      Смотреть документ
-                    </a>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
+      {/* Образование и сертификация: список из src/content/education.ts. Пустой — блока нет */}
+      {formattedCredentials.length > 0 && (
+        <CredentialsGallery
+          items={formattedCredentials}
+          featuredHeading={formatTypography('Базовое образование')}
+          gridHeading={formatTypography('Переподготовка и повышение квалификации')}
+          openAction={formatTypography('Открыть документ')}
+          securityNote={formatTypography('На копиях документов скрыты номера бланков, регистрационные номера, QR-коды и подписи.')}
+          modalNote={formatTypography('Номера бланков, регистрационные номера, QR-коды и подписи скрыты в целях безопасности.')}
+        />
       )}
     </EditorialSection>
   );

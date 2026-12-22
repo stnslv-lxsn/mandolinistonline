@@ -17,6 +17,7 @@ const pages: { path: string; sources: string[]; changeFrequency: 'monthly'; prio
       'src/app/page.tsx',
       'src/app/layout.tsx',
       'src/components/sections',
+      'src/components/CredentialsGallery.tsx',
       'src/components/EditorialSection.tsx',
       'src/lib/site.ts',
       'src/content/education.ts',

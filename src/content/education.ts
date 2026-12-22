@@ -9,15 +9,6 @@
 // 2. Добавить запись в список ниже. scan — путь от public/, начиная с «/».
 // 3. Только реальные документы и формулировки как в самом документе: это
 //    информация об исполнителе, она должна быть достоверной.
-//
-// Пример:
-//   {
-//     year: '2021',
-//     title: 'Психологическое консультирование',
-//     institution: 'Название учебного заведения',
-//     kind: 'Диплом о профессиональной переподготовке',
-//     scan: '/credentials/diploma-2021.webp',
-//   },
 
 export type Credential = {
   /** Год выдачи или годы учёбы: «2021», «2015–2019» */
@@ -28,8 +19,103 @@ export type Credential = {
   institution: string;
   /** Вид документа: «Диплом о высшем образовании», «Сертификат» */
   kind?: string;
+  /** Объём программы, например «544 часа» */
+  hours?: string;
+  /** Короткое уточнение, например квалификация или город */
+  note?: string;
+  /** Выделить как базовое образование в верхней карточке */
+  featured?: boolean;
   /** Скан документа в public/, например «/credentials/diploma-2021.webp» */
   scan?: string;
+  /** Облегчённое превью для карточки в сетке */
+  thumb?: string;
+  /** Размеры превью, чтобы браузер заранее резервировал место без сдвига вёрстки */
+  width?: number;
+  height?: number;
 };
 
-export const education: Credential[] = [];
+export const education: Credential[] = [
+  {
+    year: '2017',
+    title: '37.04.01 Психология',
+    institution: 'Южный федеральный университет',
+    kind: 'Диплом магистра с отличием',
+    note: 'Квалификация — магистр, г. Ростов-на-Дону',
+    featured: true,
+    scan: '/credentials/sfu-master-2017.webp',
+    thumb: '/credentials/sfu-master-2017-thumb.webp',
+    width: 840,
+    height: 588,
+  },
+  {
+    year: '2026',
+    title: 'Десенсибилизация и переработка движениями глаз (ДПДГ): адаптированная версия',
+    institution: 'ООО «Эскадра»',
+    kind: 'Удостоверение о повышении квалификации',
+    hours: '400 часов',
+    note: 'Итоговая аттестация — отлично',
+    scan: '/credentials/eskadra-dpdg-2026.webp',
+    thumb: '/credentials/eskadra-dpdg-2026-thumb.webp',
+    width: 640,
+    height: 442,
+  },
+  {
+    year: '2026',
+    title: 'Десенсибилизация и переработка движениями глаз (ДПДГ): адаптированная версия 2.0',
+    institution: 'Европейская ассоциация психотерапии и Общероссийская профессиональная психотерапевтическая лига',
+    kind: 'Сертификат',
+    hours: '400 часов',
+    note: 'Теория, личная терапия, супервизия и практика',
+    scan: '/credentials/oppl-eap-dpdg-2026.webp',
+    thumb: '/credentials/oppl-eap-dpdg-2026-thumb.webp',
+    width: 640,
+    height: 401,
+  },
+  {
+    year: '2026',
+    title: 'Десенсибилизация и переработка движениями глаз (ДПДГ): адаптированная версия',
+    institution: 'Челябинское региональное отделение Профессиональной психотерапевтической лиги',
+    kind: 'Сертификат',
+    hours: '400 часов',
+    scan: '/credentials/ppl-dpdg-2026.webp',
+    thumb: '/credentials/ppl-dpdg-2026-thumb.webp',
+    width: 480,
+    height: 692,
+  },
+  {
+    year: '2025',
+    title: 'Ориентированная на решение краткосрочная терапия (ОРКТ)',
+    institution: 'ООО «Институт конструктивной психологии»',
+    kind: 'Удостоверение о повышении квалификации',
+    hours: '80 часов',
+    note: 'г. Москва',
+    scan: '/credentials/ikp-orkt-2025.webp',
+    thumb: '/credentials/ikp-orkt-2025-thumb.webp',
+    width: 640,
+    height: 440,
+  },
+  {
+    year: '2025',
+    title: 'Технологии управления бизнес-командой',
+    institution: 'НИУ «Высшая школа экономики»',
+    kind: 'Удостоверение о повышении квалификации',
+    hours: '34 часа',
+    note: 'г. Москва',
+    scan: '/credentials/hse-team-2025.webp',
+    thumb: '/credentials/hse-team-2025-thumb.webp',
+    width: 640,
+    height: 454,
+  },
+  {
+    year: '2024',
+    title: 'Коучинг: продвинутый курс',
+    institution: 'НИУ «Высшая школа экономики»',
+    kind: 'Диплом о профессиональной переподготовке',
+    hours: '544 часа',
+    note: 'г. Москва',
+    scan: '/credentials/hse-coaching-2024.webp',
+    thumb: '/credentials/hse-coaching-2024-thumb.webp',
+    width: 640,
+    height: 440,
+  },
+];
