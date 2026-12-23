@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 export type FormattedCredential = {
   key: string;
   year: string;
+  hours?: string;
   meta: string;
   title: string;
   institution: string;
@@ -21,9 +22,8 @@ export type FormattedCredential = {
 interface CredentialsGalleryProps {
   items: FormattedCredential[];
   featuredHeading: string;
-  gridHeading: string;
+  listHeading: string;
   openAction: string;
-  securityNote: string;
   modalNote: string;
 }
 
@@ -31,14 +31,14 @@ function ArrowRightIcon() {
   return (
     <svg
       aria-hidden="true"
-      viewBox="0 0 16 10"
+      viewBox="2 0 14 10"
       fill="none"
       stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="arrow-link h-[0.6em] w-[0.95em] group-hover:translate-x-1"
+      className="arrow-link h-[0.6em] w-[0.83125em] group-hover:translate-x-1"
     >
-      <path d="M1 5h14M11 1l4 4-4 4" vectorEffect="non-scaling-stroke" />
+      <path d="M3 5h12M11 1l4 4-4 4" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
@@ -78,15 +78,14 @@ function ChevronIcon({ dir }: { dir: 'left' | 'right' }) {
   );
 }
 
-// Галерея дипломов и сертификатов в паспарту под стиль сайта.
-// Все строки уже прошли formatTypography на сервере (About.tsx):
+// Спокойный журнальный список документов под стиль «Проектов» (без тяжёлых рамок-карточек).
+// Все строки уже прошли formatTypography на сервере (src/app/education/page.tsx):
 // типограф в клиентский компонент не импортируем (правило в CLAUDE.md).
 export default function CredentialsGallery({
   items,
   featuredHeading,
-  gridHeading,
+  listHeading,
   openAction,
-  securityNote,
   modalNote,
 }: CredentialsGalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -95,8 +94,10 @@ export default function CredentialsGallery({
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   const viewable = items.filter((item) => Boolean(item.scan));
-  const featuredItems = items.filter((item) => item.featured);
-  const regularItems = items.filter((item) => !item.featured);
+  const groups = [
+    { heading: featuredHeading, rows: items.filter((item) => item.featured) },
+    { heading: listHeading, rows: items.filter((item) => !item.featured) },
+  ].filter((group) => group.rows.length > 0);
   const isOpen = activeIndex !== null;
 
   const openByKey = (key: string, el: HTMLButtonElement) => {
@@ -149,82 +150,47 @@ export default function CredentialsGallery({
   const active = activeIndex !== null ? viewable[activeIndex] : null;
 
   return (
-    <div className="mt-14 md:mt-20">
-      {/* Базовое образование — крупная карточка в духе первого экрана (портрет слева, текст справа) */}
-      {featuredItems.length > 0 && (
-        <div className="mb-12 md:mb-14">
-          <h3 className="reveal font-sans text-[11px] uppercase tracking-[0.18em] font-semibold text-muted mb-5">
-            {featuredHeading}
-          </h3>
-          <div className="flex flex-col gap-6">
-            {featuredItems.map((item) => {
-              const cardContent = (
-                <div className="grid grid-cols-1 md:grid-cols-[minmax(0,46%)_1fr] border border-forest/25 bg-white/45 transition-colors duration-300 group-hover:border-forest/55">
-                  {item.scan && (
-                    <div className="flex items-center justify-center bg-white/75 p-4 md:p-6 border-b border-rule md:border-b-0 md:border-r">
-                      <img
-                        src={item.thumb ?? item.scan}
-                        alt={item.alt}
-                        loading="lazy"
-                        decoding="async"
-                        width={item.width}
-                        height={item.height}
-                        className="max-h-72 md:max-h-80 w-auto max-w-full object-contain shadow-[0_2px_14px_rgba(23,38,58,0.09)] transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-                      />
-                    </div>
-                  )}
-                  <div className="flex flex-col justify-center gap-3 p-6 md:px-10 md:py-8 text-left min-w-0">
-                    <span className="font-sans text-[11px] uppercase tracking-[0.18em] font-semibold text-forest">
-                      {item.meta}
+    <div className="max-w-5xl">
+      {groups.map((group, groupIndex) => (
+        <div key={group.heading} className={groupIndex > 0 ? 'mt-12 md:mt-16' : undefined}>
+          <h2 className="font-sans text-[11px] uppercase tracking-[0.18em] font-semibold text-muted mb-4">
+            {group.heading}
+          </h2>
+          <ul className="border-b border-rule">
+            {group.rows.map((item) => {
+              const rowBody = (
+                <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-8 md:gap-10 py-6 md:py-7">
+                  {/* Год и объём */}
+                  <div className="sm:w-28 md:w-32 shrink-0 sm:pt-1.5">
+                    <span className="block font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ink tabular-nums">
+                      {item.year}
                     </span>
-                    <h4 className="font-serif text-2xl md:text-3xl leading-snug text-ink text-pretty">
+                    {item.hours && (
+                      <span className="block mt-1 font-sans text-xs text-muted font-light whitespace-nowrap">
+                        {item.hours}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Название, организация и действие */}
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-serif text-2xl md:text-[28px] leading-snug text-ink text-pretty transition-colors duration-200 group-hover:text-forest">
                       {item.title}
-                    </h4>
-                    <p className="text-sm md:text-base text-muted font-light leading-relaxed">
+                    </h3>
+                    <p className="mt-1.5 text-sm md:text-[15px] text-muted font-light leading-relaxed max-w-2xl">
                       {item.subtitle}
                     </p>
                     {item.scan && (
-                      <span className="mt-2 inline-flex items-center gap-2 text-sm text-forest font-light">
+                      <span className="mt-3 inline-flex items-center gap-2 text-sm text-forest font-light">
                         <span className="link-part whitespace-nowrap">{openAction}</span>
                         <ArrowRightIcon />
                       </span>
                     )}
                   </div>
-                </div>
-              );
 
-              return item.scan ? (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={(e) => openByKey(item.key, e.currentTarget)}
-                  aria-label={item.openLabel}
-                  className="reveal group block w-full cursor-pointer text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-forest"
-                >
-                  {cardContent}
-                </button>
-              ) : (
-                <div key={item.key} className="reveal">
-                  {cardContent}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      )}
-
-      {/* Переподготовка и повышение квалификации — ровная сетка 3×2 на десктопе, 2×3 на планшете */}
-      {regularItems.length > 0 && (
-        <div>
-          <h3 className="reveal font-sans text-[11px] uppercase tracking-[0.18em] font-semibold text-muted mb-5">
-            {gridHeading}
-          </h3>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9 md:gap-x-7 md:gap-y-10">
-            {regularItems.map((item) => {
-              const inner = (
-                <>
+                  {/* Небольшой спокойный скан без тяжёлой рамки-карточки */}
                   {item.scan && (
-                    <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden border border-rule bg-white/70 p-3 md:p-4 transition-colors duration-300 group-hover:border-forest/45">
+                    <div className="w-32 sm:w-32 md:w-36 shrink-0 self-start overflow-hidden">
                       <img
                         src={item.thumb ?? item.scan}
                         alt={item.alt}
@@ -232,26 +198,15 @@ export default function CredentialsGallery({
                         decoding="async"
                         width={item.width}
                         height={item.height}
-                        className="max-h-full max-w-full w-auto h-auto object-contain shadow-[0_1px_10px_rgba(23,38,58,0.08)] transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                        className="max-h-24 md:max-h-28 w-auto max-w-full sm:ml-auto object-contain border border-rule transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                       />
                     </div>
                   )}
-                  <div className="mt-3.5 flex flex-col gap-1 min-w-0">
-                    <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-muted">
-                      {item.meta}
-                    </span>
-                    <h4 className="font-serif text-xl md:text-[22px] leading-snug text-ink text-pretty transition-colors duration-200 group-hover:text-forest">
-                      {item.title}
-                    </h4>
-                    <p className="text-[13px] md:text-sm text-muted font-light leading-relaxed">
-                      {item.subtitle}
-                    </p>
-                  </div>
-                </>
+                </div>
               );
 
               return (
-                <li key={item.key} className="reveal min-w-0">
+                <li key={item.key} className="reveal border-t border-rule min-w-0">
                   {item.scan ? (
                     <button
                       type="button"
@@ -259,21 +214,17 @@ export default function CredentialsGallery({
                       aria-label={item.openLabel}
                       className="group block w-full cursor-pointer text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-forest"
                     >
-                      {inner}
+                      {rowBody}
                     </button>
                   ) : (
-                    <div>{inner}</div>
+                    <div>{rowBody}</div>
                   )}
                 </li>
               );
             })}
           </ul>
         </div>
-      )}
-
-      <p className="reveal mt-8 text-xs text-muted/80 font-light leading-relaxed max-w-2xl">
-        {securityNote}
-      </p>
+      ))}
 
       {/* Полноэкранный просмотр документа (нативный <dialog>: ловушка фокуса, Escape и top-layer) */}
       <dialog
@@ -290,7 +241,6 @@ export default function CredentialsGallery({
       >
         {active && active.scan && activeIndex !== null && (
           <>
-            {/* Верхняя панель */}
             <div className="flex items-center justify-between gap-4 px-5 py-4 md:px-8 border-b border-white/10 text-[11px] uppercase tracking-[0.18em]">
               <span className="text-white/70 whitespace-nowrap tabular-nums">
                 {activeIndex + 1} / {viewable.length}
@@ -316,7 +266,6 @@ export default function CredentialsGallery({
               </div>
             </div>
 
-            {/* Область документа */}
             <div
               onClick={(e) => {
                 if (e.target === e.currentTarget) close();
@@ -352,7 +301,6 @@ export default function CredentialsGallery({
               )}
             </div>
 
-            {/* Подпись под документом */}
             <div className="border-t border-white/10 px-5 py-4 md:px-8 text-center">
               <p className="font-serif text-lg md:text-2xl leading-snug text-white text-balance">
                 {active.title}

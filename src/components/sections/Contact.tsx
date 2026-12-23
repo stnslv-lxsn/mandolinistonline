@@ -9,7 +9,7 @@ const contactLink = 'link text-forest';
 
 export default function Contact() {
   return (
-    <EditorialSection id="contact" number="05" title="Контакты" className="pb-24">
+    <EditorialSection id="contact" number="06" title="Контакты" className="pb-24">
       <div className="max-w-2xl">
         <h2 className="reveal font-serif text-4xl md:text-5xl mb-6 text-balance">
           {formatTypography("Обсудить вашу ситуацию")}
