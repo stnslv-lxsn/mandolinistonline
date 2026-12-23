@@ -1,5 +1,4 @@
 import EditorialSection from '@/components/EditorialSection';
-import { education } from '@/content/education';
 import { formatTypography } from '@/lib/typography';
 
 export default function About() {
@@ -19,43 +18,6 @@ export default function About() {
           {formatTypography("Психологическое образование с фокусом на краткосрочные и доказательные методы, подготовка в области коучинга, практика консультирования. Профессиональный интерес лежит на пересечении психологии и управления: что происходит с руководителем в момент сложного решения.")}
         </p>
       </div>
-
-      {/* Образование: список из src/content/education.ts. Пустой — блока нет.
-          Строки в духе «Проектов»: год слева, программа и заведение справа */}
-      {education.length > 0 && (
-        <div className="mt-12 md:mt-16 max-w-4xl">
-          <h3 className="reveal font-sans text-[11px] uppercase tracking-[0.18em] font-semibold text-muted mb-4">
-            Образование
-          </h3>
-          <ul>
-            {education.map((item) => (
-              <li key={`${item.year} ${item.title}`} className="reveal border-t border-rule py-4 md:py-5 flex flex-col md:flex-row gap-1 md:gap-8 min-w-0">
-                <span className="font-sans text-sm text-muted md:w-32 shrink-0 whitespace-nowrap md:pt-1">
-                  {item.year}
-                </span>
-                <div className="min-w-0">
-                  <p className="font-serif text-xl md:text-2xl leading-snug text-ink text-pretty">
-                    {formatTypography(item.title)}
-                  </p>
-                  <p className="mt-1 text-sm md:text-base text-muted font-light leading-relaxed">
-                    {formatTypography(item.kind ? `${item.institution}. ${item.kind}` : item.institution)}
-                  </p>
-                  {item.scan && (
-                    <a
-                      href={item.scan}
-                      target="_blank"
-                      rel="noopener"
-                      className="link mt-2 inline-block text-sm text-forest font-light whitespace-nowrap"
-                    >
-                      Смотреть документ
-                    </a>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
     </EditorialSection>
   );
 }

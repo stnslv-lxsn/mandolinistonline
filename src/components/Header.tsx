@@ -34,6 +34,7 @@ const menuItems = [
   { name: 'Запросы', href: '#expertise' },
   { name: 'Работа', href: '#work' },
   { name: 'Проекты', href: '#research' },
+  { name: 'Образование', href: '/education' },
   { name: 'Контакты', href: '#contact' },
 ];
 
@@ -111,12 +112,19 @@ export default function Header({ anchorPrefix = '' }: HeaderProps) {
         )}
 
         {/* Desktop Menu */}
-        <nav className="hidden lg:flex space-x-6 xl:space-x-10 text-xs font-semibold uppercase tracking-[0.2em] text-muted">
-          {menuItems.map((item) => (
-            <a key={item.name} href={anchorPrefix + item.href} className="transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1px] hover:after:w-full after:transition-all after:duration-300 whitespace-nowrap hover:text-ink after:bg-ink">
-              {item.name}
-            </a>
-          ))}
+        <nav className="hidden lg:flex space-x-5 xl:space-x-8 text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+          {menuItems.map((item) => {
+            const cls = "transition-colors relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-[1px] hover:after:w-full after:transition-all after:duration-300 whitespace-nowrap hover:text-ink after:bg-ink";
+            return item.href.startsWith('/') ? (
+              <Link key={item.name} href={item.href} className={cls}>
+                {item.name}
+              </Link>
+            ) : (
+              <a key={item.name} href={anchorPrefix + item.href} className={cls}>
+                {item.name}
+              </a>
+            );
+          })}
         </nav>
 
         {/* Mobile Menu Button */}
@@ -140,16 +148,27 @@ export default function Header({ anchorPrefix = '' }: HeaderProps) {
         inert={!mobileMenuOpen}
       >
         <nav className="flex flex-col items-center space-y-8 text-lg font-medium uppercase tracking-[0.2em]">
-          {menuItems.map((item) => (
-            <a
-              key={item.name}
-              href={anchorPrefix + item.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="hover:text-forest transition-colors whitespace-nowrap"
-            >
-              {item.name}
-            </a>
-          ))}
+          {menuItems.map((item) =>
+            item.href.startsWith('/') ? (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="hover:text-forest transition-colors whitespace-nowrap"
+              >
+                {item.name}
+              </Link>
+            ) : (
+              <a
+                key={item.name}
+                href={anchorPrefix + item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="hover:text-forest transition-colors whitespace-nowrap"
+              >
+                {item.name}
+              </a>
+            )
+          )}
         </nav>
       </div>
     </header>

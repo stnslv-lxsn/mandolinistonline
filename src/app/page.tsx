@@ -5,6 +5,7 @@ import Products from '@/components/sections/Products';
 import Work from '@/components/sections/Work';
 import Cases from '@/components/sections/Cases';
 import Research from '@/components/sections/Research';
+import Education from '@/components/sections/Education';
 import Contact from '@/components/sections/Contact';
 import { education } from '@/content/education';
 import { contactEmail, expertise, personName, personRole, positioning, siteUrl, socials } from '@/lib/site';
@@ -62,6 +63,7 @@ export default function Home() {
       <Work />
       <Cases />
       <Research />
+      <Education />
       <Contact />
     </Layout>
   );

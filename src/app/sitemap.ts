@@ -20,11 +20,22 @@ const pages: { path: string; sources: string[]; changeFrequency: 'monthly'; prio
       'src/components/EditorialSection.tsx',
       'src/lib/site.ts',
       'src/content/education.ts',
-      'public/credentials',
+      'src/components/Header.tsx',
       'public/portrait.webp',
     ],
     changeFrequency: 'monthly',
     priority: 1,
+  },
+  {
+    path: '/education',
+    sources: [
+      'src/app/education',
+      'src/content/education.ts',
+      'src/components/CredentialsGallery.tsx',
+      'public/credentials',
+    ],
+    changeFrequency: 'monthly',
+    priority: 0.6,
   },
   {
     path: '/podcast',
