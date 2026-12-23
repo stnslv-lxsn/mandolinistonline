@@ -152,14 +152,14 @@ export default function CredentialsGallery({
   return (
     <div className="max-w-5xl">
       {groups.map((group, groupIndex) => (
-        <div key={group.heading} className={groupIndex > 0 ? 'mt-12 md:mt-16' : undefined}>
+        <div key={group.heading} className={groupIndex > 0 ? 'mt-10 md:mt-12' : undefined}>
           <h2 className="font-sans text-[11px] uppercase tracking-[0.18em] font-semibold text-muted mb-4">
             {group.heading}
           </h2>
           <ul className="border-b border-rule">
             {group.rows.map((item) => {
               const rowBody = (
-                <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-8 md:gap-10 py-6 md:py-7">
+                <div className="flex flex-col sm:flex-row sm:items-start gap-4 sm:gap-8 md:gap-10 py-4 md:py-5">
                   {/* Год и объём */}
                   <div className="sm:w-28 md:w-32 shrink-0 sm:pt-1.5">
                     <span className="block font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ink tabular-nums">
